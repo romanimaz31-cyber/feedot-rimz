@@ -850,21 +850,6 @@
       }
       document.getElementById('lista-mov').innerHTML = list;
     }
-      let html = '<div class="card"><div class="card-title">Definí los 4 campos de origen y el rango de caravanas de cada uno</div>';
-      db.camposOrigen.forEach(c => {
-        html += `
-          <div style="margin-bottom:16px; padding-bottom:12px; border-bottom:1px solid var(--border);">
-            <strong>${c.nombre}</strong>
-            <div class="form-row" style="margin-top:8px;">
-              <input type="text" value="${c.nombre}" onchange="actualizarCampo(${c.id}, 'nombre', this.value)" placeholder="Nombre del campo" />
-              <input type="number" value="${c.desde || ''}" onchange="actualizarCampo(${c.id}, 'desde', this.value)" placeholder="Desde" />
-              <input type="number" value="${c.hasta || ''}" onchange="actualizarCampo(${c.id}, 'hasta', this.value)" placeholder="Hasta" />
-            </div>
-          </div>`;
-      });
-      html += '</div><p style="font-size:0.85rem;color:var(--text-muted);margin-top:8px;">El origen se muestra automáticamente en la ficha del animal según los últimos 4 dígitos de la caravana.</p>';
-      return html;
-    }
 
     function actualizarCampo(id, field, value) {
       const c = db.camposOrigen.find(x => x.id === id);
