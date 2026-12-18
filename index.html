@@ -2,381 +2,98 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FEEDLOT RIMZ</title>
 <style>
-:root {
-  --bg: #0f1a0f;
-  --bg-card: #1a2e1a;
-  --primary: #22c55e;
-  --text: #ffffff;
-  --text-muted: #a3a3a3;
-  --border: #2d4a2d;
-  --radius: 12px;
-  --shadow: 0 4px 20px rgba(0,0,0,0.3);
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
-#login-screen { min-height: 100dvh; display: flex; align-items: center; justify-content: center; padding: 24px; background: linear-gradient(160deg, #0c180c, #1a2e1a); }
-.login-card { background: var(--bg-card); padding: 36px 28px; border-radius: 20px; width: 100%; max-width: 380px; text-align: center; border: 1px solid var(--border); }
-.brand-name { font-size: 1.6rem; font-weight: 800; color: var(--primary); margin: 12px 0 4px; }
-.brand-sub { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 24px; }
-.form-group { margin-bottom: 16px; text-align: left; }
-.form-group label { display: block; font-size: 0.85rem; margin-bottom: 6px; color: var(--text-muted); }
-input, select, textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: #111; color: var(--text); font-size: 1rem; }
-.btn { padding: 14px; border: none; border-radius: 8px; font-weight: 600; cursor: pointer; width: 100%; }
-.btn-primary { background: var(--primary); color: #000; }
-.btn-secondary { background: #333; color: #fff; }
-.error-msg { color: #f87171; font-size: 0.85rem; margin-top: 8px; display: none; }
-#app { display: none; flex-direction: column; min-height: 100dvh; }
-.header { padding: 16px; background: var(--bg-card); border-bottom: 1px solid var(--border); font-weight: 700; }
-#main-content { flex: 1; padding: 16px; padding-bottom: 100px; overflow-y: auto; }
-.bottom-nav { position: fixed; bottom: 0; left: 0; right: 0; background: var(--bg-card); border-top: 1px solid var(--border); display: flex; overflow-x: auto; padding: 8px 4px; gap: 4px; }
-.nav-item { display: flex; flex-direction: column; align-items: center; padding: 6px 12px; color: var(--text-muted); font-size: 0.68rem; background: none; border: none; cursor: pointer; min-width: 72px; flex-shrink: 0; }
-.nav-item.active { color: var(--primary); }
-.nav-item svg { width: 22px; height: 22px; }
-.card { background: var(--bg-card); border-radius: var(--radius); padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); }
-.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
-.stat-card { background: var(--bg-card); border-radius: var(--radius); padding: 16px; border: 1px solid var(--border); text-align: center; }
-.stat-value { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
-.stat-label { font-size: 0.78rem; color: var(--text-muted); margin-top: 4px; }
-.corral-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.corral-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; text-align: center; cursor: pointer; }
-.corral-name { font-weight: 700; }
-.corral-count { font-size: 1.6rem; font-weight: 800; color: var(--primary); margin: 8px 0; }
-.list-item { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; border-bottom: 1px solid var(--border); }
-.badge { padding: 3px 10px; border-radius: 20px; font-size: 0.75rem; font-weight: 600; }
-.badge-sano { background: rgba(34,197,94,0.2); color: #4ade80; }
-.badge-enfermo { background: rgba(245,158,11,0.2); color: #fbbf24; }
-.badge-muerto { background: rgba(239,68,68,0.2); color: #f87171; }
-.badge-vendido { background: rgba(59,130,246,0.2); color: #60a5fa; }
-.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: flex-end; justify-content: center; z-index: 200; }
-.modal-overlay.show { display: flex; }
-.modal { background: var(--bg-card); border-radius: 20px 20px 0 0; width: 100%; max-width: 480px; max-height: 90dvh; overflow-y: auto; padding: 24px 20px; }
-.search-bar input { margin-bottom: 12px; }
-.empty-state { text-align: center; padding: 30px; color: var(--text-muted); }
-.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: #333; padding: 12px 20px; border-radius: 8px; display: none; z-index: 300; }
-.toast.show { display: block; }
+body{font-family:system-ui,sans-serif;background:#0f1a0f;color:#fff;margin:0}
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#0c180c,#1a2e1a)}
+.card{background:#1a2e1a;padding:36px;border-radius:20px;width:340px;text-align:center}
+input,select,textarea{width:100%;padding:12px;margin:8px 0;border-radius:8px;border:1px solid #333;background:#111;color:#fff}
+button{padding:14px;background:#22c55e;color:#000;border:none;border-radius:8px;font-weight:bold;width:100%;cursor:pointer;margin-top:8px}
+#app{display:none;padding:16px;padding-bottom:80px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#1a2e1a;display:flex;overflow-x:auto;padding:8px}
+.nav button{background:none;color:#aaa;border:none;padding:8px 12px;font-size:0.75rem;min-width:70px}
+.nav button.active{color:#22c55e}
+.stat{display:inline-block;background:#1a2e1a;padding:16px;margin:6px;border-radius:12px;text-align:center;min-width:120px}
+.item{padding:12px 0;border-bottom:1px solid #333;display:flex;justify-content:space-between}
 </style>
 </head>
 <body>
-<div id="login-screen">
-  <div class="login-card">
-    <img src="logo.png" alt="Logo" style="width:120px;height:120px;object-fit:contain;margin-bottom:12px;border-radius:12px;">
-    <div class="brand-name">FEEDLOT RIMZ</div>
-    <div class="brand-sub">Gestión de Feedlot · v1.4</div>
-    <div class="form-group">
-      <label>Usuario</label>
-      <input type="text" id="login-user" value="romanimazz31">
-    </div>
-    <div class="form-group">
-      <label>Contraseña</label>
-      <input type="password" id="login-pass" value="Chacra9seguimiento">
-    </div>
-    <button class="btn btn-primary" onclick="doLogin()">Ingresar</button>
-    <div class="error-msg" id="login-error">Usuario o contraseña incorrectos</div>
+<div id="login">
+  <div class="card">
+    <img src="logo.png" style="width:100px;margin-bottom:12px">
+    <h2 style="color:#22c55e">FEEDLOT RIMZ</h2>
+    <p style="color:#aaa">Gestión de Feedlot</p>
+    <input id="u" value="romanimazz31">
+    <input id="p" type="password" value="Chacra9seguimiento">
+    <button onclick="entrar()">Ingresar</button>
+    <p id="err" style="color:#f87171;display:none">Datos incorrectos</p>
   </div>
 </div>
-
 <div id="app">
-  <header class="header" id="page-title">FEEDLOT RIMZ</header>
-  <main id="main-content"></main>
-  <nav class="bottom-nav">
-    <button class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">Inicio</button>
-    <button class="nav-item" data-page="animales" onclick="navigate('animales')">Animales</button>
-    <button class="nav-item" data-page="lecturas" onclick="navigate('lecturas')">Lecturas</button>
-    <button class="nav-item" data-page="lotes" onclick="navigate('lotes')">Lotes</button>
-    <button class="nav-item" data-page="campos" onclick="navigate('campos')">Campos</button>
-    <button class="nav-item" data-page="corrales" onclick="navigate('corrales')">Corrales</button>
-    <button class="nav-item" data-page="sanidad" onclick="navigate('sanidad')">Sanidad</button>
-    <button class="nav-item" data-page="pesajes" onclick="navigate('pesajes')">Pesajes</button>
-    <button class="nav-item" data-page="reportes" onclick="navigate('reportes')">Reportes</button>
-    <button class="nav-item" data-page="movimientos" onclick="navigate('movimientos')">Movimientos</button>
+  <h2 id="title">FEEDLOT RIMZ</h2>
+  <div id="content"></div>
+  <nav class="nav">
+    <button class="active" onclick="nav('dash')">Inicio</button>
+    <button onclick="nav('anim')">Animales</button>
+    <button onclick="nav('lect')">Lecturas</button>
+    <button onclick="nav('corr')">Corrales</button>
+    <button onclick="nav('mov')">Movimientos</button>
   </nav>
 </div>
-
-<div class="modal-overlay" id="modal-overlay"><div class="modal" id="modal-content"></div></div>
-<div class="toast" id="toast"></div>
-
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-const firebaseConfig = {
-  apiKey: "AIzaSyApFLEbBEM90PaeUs5EhBoaBO7a5yJKsHM",
-  authDomain: "feedlot-rimz.firebaseapp.com",
-  projectId: "feedlot-rimz",
-  storageBucket: "feedlot-rimz.firebasestorage.app",
-  messagingSenderId: "7713762137",
-  appId: "1:7713762137:web:78bfcee118f32d34da7a48"
-};
-firebase.initializeApp(firebaseConfig);
-const dbFirestore = firebase.firestore();
-const DOC_ID = 'feedlot_data_v2';
-
-let db = {
-  animals: [],
-  corrales: [
-    { id: 1, nombre: 'Corral 1', caravanasViejas: 0 },
-    { id: 2, nombre: 'Corral 2', caravanasViejas: 0 },
-    { id: 3, nombre: 'Corral 3', caravanasViejas: 0 },
-    { id: 4, nombre: 'Corral 4', caravanasViejas: 0 }
-  ],
-  camposOrigen: [
-    { id: 1, nombre: 'Lote 17', numeros: [] },
-    { id: 2, nombre: 'El Saladero', numeros: [] },
-    { id: 3, nombre: 'San Juan', numeros: [] },
-    { id: 4, nombre: 'La Marilú', numeros: [] }
-  ],
-  lotes: [], pesajes: [], tratamientos: [],
-  nextId: 1, nextVisual: 1001,
-  manualSexo: { macho_entero: 0, macho_castrado: 0, hembra: 0 },
-  manualEstado: { sanos: 0, enfermos: 0, muertos: 0, vendidos: 0 },
-  caravanasViejas: 0
-};
-
-function loadDB() {
-  return dbFirestore.collection('app').doc(DOC_ID).get().then(doc => {
-    if (doc.exists) Object.assign(db, doc.data());
-    db.animals = db.animals || [];
-    db.corrales = db.corrales || [];
-    return db;
-  }).catch(() => db);
-}
-function saveDB() {
-  return dbFirestore.collection('app').doc(DOC_ID).set(db).catch(() => {});
-}
-
-function doLogin() {
-  const user = document.getElementById('login-user').value.trim().toLowerCase();
-  const pass = document.getElementById('login-pass').value.trim();
-  if (user === 'romanimazz31' && pass === 'Chacra9seguimiento') {
-    sessionStorage.setItem('rimz_auth', '1');
-    document.getElementById('login-screen').style.display = 'none';
-    document.getElementById('app').style.display = 'flex';
-    loadDB().then(() => navigate('dashboard'));
-  } else {
-    document.getElementById('login-error').style.display = 'block';
-  }
-}
-
-let currentPage = 'dashboard';
-function navigate(page) {
-  currentPage = page;
-  document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.page === page));
-  const titles = { dashboard:'FEEDLOT RIMZ', animales:'Animales', lecturas:'Lecturas', lotes:'Lotes', campos:'Campos', corrales:'Corrales', sanidad:'Sanidad', pesajes:'Pesajes', reportes:'Reportes', movimientos:'Movimientos' };
-  document.getElementById('page-title').textContent = titles[page] || page;
-  const content = document.getElementById('main-content');
-  if (page === 'dashboard') content.innerHTML = renderDashboard();
-  else if (page === 'animales') content.innerHTML = renderAnimales();
-  else if (page === 'lecturas') content.innerHTML = renderLecturas();
-  else if (page === 'lotes') content.innerHTML = renderLotes();
-  else if (page === 'campos') content.innerHTML = renderCampos();
-  else if (page === 'corrales') content.innerHTML = renderCorrales();
-  else if (page === 'movimientos') content.innerHTML = renderMovimientos();
-  else content.innerHTML = '<div class="empty-state">Sección en construcción</div>';
-}
-
-function renderDashboard() {
-  const activos = db.animals.filter(a => a.estado === 'sano' || a.estado === 'enfermo');
-  const total = activos.length + (db.caravanasViejas || 0);
-  return `
-    <div class="stat-grid">
-      <div class="stat-card"><div class="stat-value">${total}</div><div class="stat-label">Animales activos</div></div>
-      <div class="stat-card"><div class="stat-value">${activos.length}</div><div class="stat-label">Caravanas electrónicas</div></div>
-    </div>
-    <div class="card" onclick="editarCaravanasViejas()" style="cursor:pointer;">
-      <div style="text-align:center;"><div class="stat-value">${db.caravanasViejas || 0}</div><div class="stat-label">Caravanas viejas</div></div>
-    </div>
-    <div class="section-title" style="margin:16px 0 8px;font-weight:700;">Corrales</div>
-    <div class="corral-grid">
-      ${db.corrales.map(c => {
-        const count = activos.filter(a => a.corralId === c.id).length + (c.caravanasViejas || 0);
-        return `<div class="corral-card" onclick="showCorral(${c.id})"><div class="corral-name">${c.nombre}</div><div class="corral-count">${count}</div></div>`;
-      }).join('')}
-    </div>
-  `;
-}
-
-function renderAnimales() {
-  const activos = db.animals.filter(a => a.estado === 'sano' || a.estado === 'enfermo');
-  let list = activos.length ? activos.map(a => `
-    <div class="list-item">
-      <div onclick="showAnimal(${a.id})" style="flex:1;cursor:pointer;">
-        <div>${a.rfid || ('#'+a.visual)}</div>
-        <div style="font-size:0.8rem;color:var(--text-muted);">Visual ${a.visual}</div>
-      </div>
-      <button onclick="borrarAnimal(${a.id})" style="background:none;border:none;color:#f87171;font-size:1.2rem;">✕</button>
-    </div>`).join('') : '<div class="empty-state">No hay animales</div>';
-  return `<input id="search-animal" placeholder="Buscar..." oninput="filterAnimales()" style="margin-bottom:12px;"><div class="card" id="animales-list">${list}</div>`;
-}
-
-function filterAnimales() {
-  const q = document.getElementById('search-animal').value.toLowerCase();
-  const activos = db.animals.filter(a => (a.estado==='sano'||a.estado==='enfermo') && (String(a.visual).includes(q)||(a.rfid&&a.rfid.toLowerCase().includes(q))));
-  document.getElementById('animales-list').innerHTML = activos.map(a => `
-    <div class="list-item"><div onclick="showAnimal(${a.id})" style="flex:1;">${a.rfid||('#'+a.visual)}</div>
-    <button onclick="borrarAnimal(${a.id})" style="background:none;border:none;color:#f87171;">✕</button></div>`).join('') || '<div class="empty-state">No encontrado</div>';
-}
-
-function borrarAnimal(id) {
-  if (!confirm('¿Borrar esta caravana?')) return;
-  db.animals = db.animals.filter(a => a.id !== id);
-  saveDB();
-  navigate('animales');
-}
-
-function renderLecturas() {
-  return `
-    <div class="card">
-      <p>Pegá los números de caravana:</p>
-      <textarea id="paste-caravanas" rows="6" style="margin:12px 0;"></textarea>
-      <button class="btn btn-primary" onclick="procesarPegado()">Cargar desde texto</button>
-      <div id="carga-resultado" style="margin-top:12px;"></div>
-    </div>`;
-}
-
-function procesarPegado() {
-  const text = document.getElementById('paste-caravanas').value;
-  document.getElementById('modal-content').innerHTML = `
-    <div class="modal-header"><div>¿A qué corral van?</div><button onclick="closeModal()">×</button></div>
-    <select id="destino-corral">${db.corrales.map(c=>`<option value="${c.id}">${c.nombre}</option>`).join('')}</select>
-    <button class="btn btn-primary" style="margin-top:12px;" onclick="confirmarPegado()">Cargar</button>`;
-  document.getElementById('modal-overlay').classList.add('show');
-  window._texto = text;
-}
-function confirmarPegado() {
-  const corralId = parseInt(document.getElementById('destino-corral').value);
-  const numbers = (window._texto.match(/\d{4,}/g) || []);
-  let added = 0, repetidas = 0;
-  numbers.forEach(num => {
-    const visual = parseInt(num.slice(-4));
-    if (db.animals.some(a => a.visual === visual)) { repetidas++; return; }
-    db.animals.push({ id: db.nextId++, visual, rfid: num, sexo:'', fechaIngreso: new Date().toISOString().slice(0,10), corralId, estado:'sano' });
-    added++;
-  });
-  saveDB();
-  closeModal();
-  alert(`Cargadas: ${added}. Repetidas: ${repetidas}`);
-  navigate('lecturas');
-}
-
-function renderLotes() {
-  return `<div class="card"><p>Sección Lotes</p><button class="btn btn-secondary" onclick="alert('Próximamente')">+ Ingresar lote</button></div>`;
-}
-function renderCampos() {
-  return `<div class="corral-grid">${db.camposOrigen.map(c=>`<div class="corral-card" onclick="abrirCampo(${c.id})"><div class="corral-name">${c.nombre}</div><div class="corral-count">${(c.numeros||[]).length}</div></div>`).join('')}</div>`;
-}
-function abrirCampo(id) {
-  const c = db.camposOrigen.find(x=>x.id===id);
-  document.getElementById('modal-content').innerHTML = `
-    <div>${c.nombre}</div>
-    <textarea id="campo-num" rows="6">${(c.numeros||[]).join('\\n')}</textarea>
-    <button class="btn btn-primary" onclick="guardarCampo(${id})">Guardar</button>`;
-  document.getElementById('modal-overlay').classList.add('show');
-}
-function guardarCampo(id) {
-  const c = db.camposOrigen.find(x=>x.id===id);
-  c.numeros = (document.getElementById('campo-num').value.match(/\d{4,}/g)||[]);
-  saveDB(); closeModal(); navigate('campos');
-}
-function renderCorrales() {
-  const activos = db.animals.filter(a => a.estado==='sano'||a.estado==='enfermo');
-  return `<div class="corral-grid">${db.corrales.map(c=>{
-    const count = activos.filter(a=>a.corralId===c.id).length + (c.caravanasViejas||0);
-    return `<div class="corral-card" onclick="showCorral(${c.id})"><div class="corral-name">${c.nombre}</div><div class="corral-count">${count}</div></div>`;
-  }).join('')}</div>`;
-}
-function showCorral(id) {
-  const c = db.corrales.find(x=>x.id===id);
-  const animales = db.animals.filter(a=>a.corralId===id && (a.estado==='sano'||a.estado==='enfermo'));
-  document.getElementById('modal-content').innerHTML = `
-    <div class="modal-header"><div>${c.nombre}</div><button onclick="closeModal()">×</button></div>
-    <button class="btn btn-secondary" onclick="editarViejas(${id})">Caravanas viejas: ${c.caravanasViejas||0}</button>
-    <div style="margin-top:12px;">${animales.map(a=>`<div class="list-item" onclick="showAnimal(${a.id})">${a.rfid||('#'+a.visual)}</div>`).join('')||'<div class="empty-state">Vacío</div>'}</div>`;
-  document.getElementById('modal-overlay').classList.add('show');
-}
-function editarViejas(id) {
-  const c = db.corrales.find(x=>x.id===id);
-  document.getElementById('modal-content').innerHTML = `
-    <div>Caravanas viejas en ${c.nombre}</div>
-    <input type="number" id="viejas-corral" value="${c.caravanasViejas||0}">
-    <button class="btn btn-primary" onclick="guardarViejas(${id})">Guardar</button>`;
-}
-function guardarViejas(id) {
-  const c = db.corrales.find(x=>x.id===id);
-  c.caravanasViejas = parseInt(document.getElementById('viejas-corral').value)||0;
-  saveDB(); closeModal(); navigate('corrales');
-}
-function renderMovimientos() {
-  const estados = [
-    {k:'sano',l:'Sanos'},{k:'enfermo',l:'En tratamiento'},{k:'muerto',l:'Muertos'},{k:'vendido',l:'Vendidos'}
-  ];
-  return `<div class="corral-grid">${estados.map(e=>{
-    const count = db.animals.filter(a=>a.estado===e.k).length;
-    return `<div class="corral-card" onclick="verMov('${e.k}')"><div class="corral-name">${e.l}</div><div class="corral-count">${count}</div></div>`;
-  }).join('')}</div>`;
-}
-function verMov(estado) {
-  const labels = {sano:'Sanos',enfermo:'En tratamiento',muerto:'Muertos',vendido:'Vendidos'};
-  const animales = db.animals.filter(a=>a.estado===estado);
-  document.getElementById('modal-content').innerHTML = `
-    <div class="modal-header"><div>${labels[estado]}</div><button onclick="closeModal()">×</button></div>
-    <input id="buscar-mov" placeholder="Buscar caravana..." oninput="filtrarMov('${estado}')">
-    <div id="lista-mov">${animales.map(a=>`<div class="list-item" onclick="showAnimal(${a.id})">${a.rfid||('#'+a.visual)}</div>`).join('')||'<div class="empty-state">Ninguno</div>'}</div>`;
-  document.getElementById('modal-overlay').classList.add('show');
-}
-function filtrarMov(estado) {
-  const q = document.getElementById('buscar-mov').value.toLowerCase();
-  const animales = db.animals.filter(a=>a.estado===estado && (String(a.visual).includes(q)||(a.rfid&&a.rfid.toLowerCase().includes(q))));
-  document.getElementById('lista-mov').innerHTML = animales.map(a=>`<div class="list-item" onclick="showAnimal(${a.id})">${a.rfid||('#'+a.visual)}</div>`).join('')||'<div class="empty-state">No encontrado</div>';
-}
-function showAnimal(id) {
-  const a = db.animals.find(x=>x.id===id);
-  if (!a) return;
-  document.getElementById('modal-content').innerHTML = `
-    <div class="modal-header"><div>Animal #${a.visual}</div><button onclick="closeModal()">×</button></div>
-    <p>Completo: ${a.rfid||'—'}</p>
-    <p>Visual: ${a.visual}</p>
-    <p>Estado: ${a.estado}</p>
-    <button class="btn btn-secondary" onclick="cambiarEstado(${id})">Cambiar estado</button>`;
-  document.getElementById('modal-overlay').classList.add('show');
-}
-function cambiarEstado(id) {
-  const a = db.animals.find(x=>x.id===id);
-  document.getElementById('modal-content').innerHTML = `
-    <div>Cambiar estado de #${a.visual}</div>
-    <button class="btn btn-primary" onclick="setEstado(${id},'sano')">Sano</button>
-    <button class="btn btn-primary" onclick="setEstado(${id},'enfermo')">En tratamiento</button>
-    <button class="btn btn-primary" onclick="setEstado(${id},'muerto')">Muerto</button>
-    <button class="btn btn-primary" onclick="setEstado(${id},'vendido')">Vendido</button>`;
-}
-function setEstado(id, est) {
-  const a = db.animals.find(x=>x.id===id);
-  a.estado = est;
-  saveDB(); closeModal(); navigate(currentPage);
-}
-function editarCaravanasViejas() {
-  document.getElementById('modal-content').innerHTML = `
-    <div>Caravanas viejas (total)</div>
-    <input type="number" id="edit-viejas" value="${db.caravanasViejas||0}">
-    <button class="btn btn-primary" onclick="guardarViejasTotal()">Guardar</button>`;
-  document.getElementById('modal-overlay').classList.add('show');
-}
-function guardarViejasTotal() {
-  db.caravanasViejas = parseInt(document.getElementById('edit-viejas').value)||0;
-  saveDB(); closeModal(); navigate('dashboard');
-}
-function closeModal() { document.getElementById('modal-overlay').classList.remove('show'); }
-function showToast(msg) { const t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show'); setTimeout(()=>t.classList.remove('show'),2000); }
-
-window.addEventListener('DOMContentLoaded', () => {
-  if (sessionStorage.getItem('rimz_auth')==='1') {
-    document.getElementById('login-screen').style.display='none';
-    document.getElementById('app').style.display='flex';
-    loadDB().then(()=>navigate('dashboard'));
-  }
+firebase.initializeApp({
+  apiKey:"AIzaSyApFLEbBEM90PaeUs5EhBoaBO7a5yJKsHM",
+  authDomain:"feedlot-rimz.firebaseapp.com",
+  projectId:"feedlot-rimz",
+  storageBucket:"feedlot-rimz.firebasestorage.app",
+  messagingSenderId:"7713762137",
+  appId:"1:7713762137:web:78bfcee118f32d34da7a48"
 });
+const fs = firebase.firestore();
+let db = {animals:[], corrales:[{id:1,nombre:'Corral 1',caravanasViejas:0},{id:2,nombre:'Corral 2',caravanasViejas:0},{id:3,nombre:'Corral 3',caravanasViejas:0},{id:4,nombre:'Corral 4',caravanasViejas:0}], caravanasViejas:0};
+function load(){return fs.collection('app').doc('feedlot_data_v2').get().then(d=>{if(d.exists) Object.assign(db,d.data());}).catch(()=>{})}
+function save(){return fs.collection('app').doc('feedlot_data_v2').set(db).catch(()=>{})}
+function entrar(){
+  if(document.getElementById('u').value.trim().toLowerCase()==='romanimazz31' && document.getElementById('p').value==='Chacra9seguimiento'){
+    document.getElementById('login').style.display='none';
+    document.getElementById('app').style.display='block';
+    load().then(()=>nav('dash'));
+  } else document.getElementById('err').style.display='block';
+}
+function nav(p){
+  document.querySelectorAll('.nav button').forEach((b,i)=>b.classList.toggle('active',['dash','anim','lect','corr','mov'][i]===p));
+  const c=document.getElementById('content');
+  if(p==='dash'){
+    const act=db.animals.filter(a=>a.estado==='sano'||a.estado==='enfermo');
+    c.innerHTML=`<div class="stat"><div style="font-size:1.8rem;color:#22c55e">${act.length+(db.caravanasViejas||0)}</div>Activos</div>
+    <div class="stat"><div style="font-size:1.8rem;color:#22c55e">${act.length}</div>Electrónicas</div>
+    <div class="stat" onclick="editViejas()" style="cursor:pointer"><div style="font-size:1.8rem;color:#22c55e">${db.caravanasViejas||0}</div>Viejas</div>`;
+  } else if(p==='anim'){
+    c.innerHTML=db.animals.filter(a=>a.estado==='sano'||a.estado==='enfermo').map(a=>`<div class="item"><span>${a.rfid||('#'+a.visual)}</span><button onclick="del(${a.id})" style="width:auto;background:none;color:#f87171">✕</button></div>`).join('')||'No hay';
+  } else if(p==='lect'){
+    c.innerHTML=`<textarea id="txt" rows="6" placeholder="Pegá caravanas"></textarea><button onclick="cargar()">Cargar</button>`;
+  } else if(p==='corr'){
+    c.innerHTML=db.corrales.map(co=>`<div class="stat" onclick="verCorral(${co.id})"><div>${co.nombre}</div><div style="font-size:1.4rem;color:#22c55e">${db.animals.filter(a=>a.corralId===co.id&&(a.estado==='sano'||a.estado==='enfermo')).length+(co.caravanasViejas||0)}</div></div>`).join('');
+  } else if(p==='mov'){
+    ['sano','enfermo','muerto','vendido'].forEach(e=>{
+      const n=db.animals.filter(a=>a.estado===e).length;
+      c.innerHTML+=`<div class="stat" onclick="verEst('${e}')"><div>${e}</div><div style="font-size:1.4rem;color:#22c55e">${n}</div></div>`;
+    });
+  }
+}
+function del(id){if(confirm('Borrar?')){db.animals=db.animals.filter(a=>a.id!==id);save();nav('anim')}}
+function cargar(){
+  const nums=(document.getElementById('txt').value.match(/\d{4,}/g)||[]);
+  let a=0,r=0;
+  nums.forEach(n=>{const v=parseInt(n.slice(-4)); if(db.animals.some(x=>x.visual===v))r++; else {db.animals.push({id:Date.now()+Math.random(),visual:v,rfid:n,estado:'sano',corralId:1});a++}});
+  save(); alert('Cargadas: '+a+' Repetidas: '+r); nav('lect');
+}
+function editViejas(){const n=prompt('Cantidad de caravanas viejas',db.caravanasViejas||0); if(n!==null){db.caravanasViejas=parseInt(n)||0;save();nav('dash')}}
+function verCorral(id){const co=db.corrales.find(c=>c.id===id); const n=prompt('Caravanas viejas en '+co.nombre,co.caravanasViejas||0); if(n!==null){co.caravanasViejas=parseInt(n)||0;save();nav('corr')}}
+function verEst(e){alert(db.animals.filter(a=>a.estado===e).map(a=>a.rfid||a.visual).join('\\n')||'Ninguno')}
 </script>
 </body>
 </html>
-
